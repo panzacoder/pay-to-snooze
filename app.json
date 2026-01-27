@@ -4,10 +4,13 @@
     "slug": "pay-to-snooze",
     "version": "2.0.0",
     "scheme": "paytosnooze",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "ios": {
       "bundleIdentifier": "com.panzacoder.paytosnooze",
       "supportsTablet": false,
+      "deploymentTarget": "26.0",
       "infoPlist": {
         "NSAlarmKitUsageDescription": "Pay to Snooze needs alarm access to wake you up and make you pay for snoozing."
       }
@@ -15,7 +18,15 @@
     "plugins": [
       "expo-router",
       "expo-iap",
-      "./modules/alarm-kit"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "26.0"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
