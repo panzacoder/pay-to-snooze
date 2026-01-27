@@ -1,12 +1,27 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAlarmsStore } from '../../src/stores';
 import { AlarmRow } from '../../src/components/AlarmRow';
+import { requestAlarmPermission, syncAlarms } from '../../src/services/alarms';
 
 export default function AlarmsScreen() {
   const router = useRouter();
   const { alarms, toggleAlarm } = useAlarmsStore();
+
+  useEffect(() => {
+    const setup = async () => {
+      const granted = await requestAlarmPermission();
+      if (granted) {
+        await syncAlarms(alarms);
+      }
+    };
+    setup();
+  }, []);
+
+  useEffect(() => {
+    syncAlarms(alarms.filter((a) => a.enabled));
+  }, [alarms]);
 
   const handleAddAlarm = () => {
     router.push('/alarm/new');

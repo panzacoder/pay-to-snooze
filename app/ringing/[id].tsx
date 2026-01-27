@@ -6,6 +6,7 @@ import { useAlarmsStore, useSnoozeStore, useSettingsStore } from '../../src/stor
 import { getSnoozePrice, formatPrice, getIAPProductId } from '../../src/utils/pricing';
 import { HoldToWakeButton } from '../../src/components/HoldToWakeButton';
 import { usePurchases } from '../../src/hooks';
+import { scheduleSnooze } from '../../src/services/alarms';
 
 export default function RingingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -79,7 +80,7 @@ export default function RingingScreen() {
     if (currentPrice === 0) {
       // Free snooze
       incrementSnooze(id, 0, punishmentTier);
-      // TODO: Schedule snooze alarm via AlarmKit
+      await scheduleSnooze(id, alarm?.label || 'Alarm');
       router.back();
       return;
     }
@@ -96,7 +97,7 @@ export default function RingingScreen() {
       if (success) {
         incrementSnooze(id, currentPrice, punishmentTier);
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        // TODO: Schedule snooze alarm via AlarmKit
+        await scheduleSnooze(id, alarm?.label || 'Alarm');
         router.back();
       }
     } catch (e) {
