@@ -47,6 +47,15 @@ export default function AlarmsScreen() {
           <Text style={styles.fabText}>+</Text>
         </Pressable>
       )}
+
+      {alarms.length > 0 && (
+        <Pressable
+          style={[styles.fab, { bottom: 90, backgroundColor: '#FF3B30' }]}
+          onPress={() => router.push(`/ringing/${alarms[0].id}`)}
+        >
+          <Text style={styles.fabText}>!</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
