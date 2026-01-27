@@ -14,7 +14,6 @@
     },
     "plugins": [
       "expo-router",
-      "@expo/ui",
       "expo-iap",
       "./modules/alarm-kit"
     ],
