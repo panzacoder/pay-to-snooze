@@ -15,7 +15,8 @@
     "plugins": [
       "expo-router",
       "@expo/ui",
-      "expo-iap"
+      "expo-iap",
+      "./modules/alarm-kit"
     ],
     "experiments": {
       "typedRoutes": true
