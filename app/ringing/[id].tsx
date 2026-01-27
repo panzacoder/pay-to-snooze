@@ -5,6 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { useAlarmsStore, useSnoozeStore, useSettingsStore } from '../../src/stores';
 import { getSnoozePrice, formatPrice, getIAPProductId } from '../../src/utils/pricing';
 import { HoldToWakeButton } from '../../src/components/HoldToWakeButton';
+import { usePurchases } from '../../src/hooks';
 
 export default function RingingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -13,6 +14,7 @@ export default function RingingScreen() {
   const { alarms } = useAlarmsStore();
   const { getSnoozeCount, incrementSnooze, resetIfNewDay } = useSnoozeStore();
   const { punishmentTier } = useSettingsStore();
+  const { isReady: iapReady, isPurchasing: iapPurchasing, purchase, error: iapError } = usePurchases();
 
   const alarm = alarms.find((a) => a.id === id);
 
@@ -70,7 +72,7 @@ export default function RingingScreen() {
   }, []);
 
   const handleSnooze = async () => {
-    if (isPurchasing) return;
+    if (isPurchasing || iapPurchasing) return;
 
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
@@ -82,16 +84,29 @@ export default function RingingScreen() {
       return;
     }
 
-    // TODO: Implement IAP purchase
+    if (!productId) {
+      console.error('No product ID for price:', currentPrice);
+      return;
+    }
+
     setIsPurchasing(true);
 
-    // Placeholder: simulate purchase
-    setTimeout(() => {
-      incrementSnooze(id, currentPrice, punishmentTier);
+    try {
+      const success = await purchase(productId);
+      if (success) {
+        incrementSnooze(id, currentPrice, punishmentTier);
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        // TODO: Schedule snooze alarm via AlarmKit
+        router.back();
+      }
+    } catch (e) {
+      console.error('Purchase failed:', e);
+    } finally {
       setIsPurchasing(false);
-      router.back();
-    }, 1000);
+    }
   };
+
+  const isLoading = isPurchasing || iapPurchasing;
 
   const handleDismiss = () => {
     router.back();
@@ -142,13 +157,13 @@ export default function RingingScreen() {
 
       <View style={styles.buttonContainer}>
         <Pressable
-          style={[styles.snoozeButton, isPurchasing && styles.snoozeButtonDisabled]}
+          style={[styles.snoozeButton, isLoading && styles.snoozeButtonDisabled]}
           onPress={handleSnooze}
-          disabled={isPurchasing}
+          disabled={isLoading}
         >
           <Text style={styles.appleIcon}></Text>
           <Text style={styles.snoozeButtonText}>
-            {isPurchasing ? 'Processing...' : 'Pay to Snooze'}
+            {isLoading ? 'Processing...' : 'Pay to Snooze'}
           </Text>
           <Text style={styles.priceText}>{formatPrice(currentPrice)}</Text>
         </Pressable>
