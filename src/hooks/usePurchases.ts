@@ -42,8 +42,8 @@ export function usePurchases() {
   }, [isReady, isPurchasing]);
 
   const getProductPrice = useCallback((productId: IAPProductId): string | null => {
-    const product = products.find((p) => p.productId === productId);
-    return product?.localizedPrice ?? null;
+    const product = products.find((p) => p.id === productId);
+    return product?.displayPrice ?? null;
   }, [products]);
 
   return {

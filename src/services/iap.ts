@@ -1,4 +1,5 @@
 import * as IAP from 'expo-iap';
+import { ErrorCode } from 'expo-iap';
 import { IAP_PRODUCTS, IAPProductId } from '../types';
 
 const PRODUCT_IDS = Object.values(IAP_PRODUCTS);
@@ -19,7 +20,9 @@ class IAPServiceImpl implements IAPService {
 
     try {
       await IAP.initConnection();
-      this.products = await IAP.getProducts(PRODUCT_IDS);
+      const result = await IAP.fetchProducts({ skus: PRODUCT_IDS, type: 'in-app' });
+      // Filter to only in-app products (not subscriptions)
+      this.products = (result ?? []).filter((p): p is IAP.Product => p.type === 'in-app');
       this.initialized = true;
     } catch (error) {
       console.error('IAP initialization failed:', error);
@@ -36,14 +39,24 @@ class IAPServiceImpl implements IAPService {
 
   async purchase(productId: IAPProductId): Promise<boolean> {
     try {
-      const purchase = await IAP.requestPurchase(productId);
+      const purchase = await IAP.requestPurchase({
+        request: {
+          apple: { sku: productId },
+        },
+        type: 'in-app',
+      });
       if (purchase) {
-        await this.finishTransaction(purchase);
-        return true;
+        // Handle array or single purchase
+        const singlePurchase = Array.isArray(purchase) ? purchase[0] : purchase;
+        if (singlePurchase) {
+          await this.finishTransaction(singlePurchase);
+          return true;
+        }
       }
       return false;
-    } catch (error: any) {
-      if (error.code === 'E_USER_CANCELLED') {
+    } catch (error: unknown) {
+      const iapError = error as { code?: string };
+      if (iapError.code === ErrorCode.UserCancelled) {
         return false;
       }
       throw error;
