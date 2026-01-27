@@ -2,41 +2,23 @@
   "expo": {
     "name": "Pay to Snooze",
     "slug": "pay-to-snooze",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#000000"
-    },
+    "version": "2.0.0",
+    "scheme": "paytosnooze",
+    "platforms": ["ios"],
     "ios": {
+      "bundleIdentifier": "com.panzacoder.paytosnooze",
       "supportsTablet": false,
-      "bundleIdentifier": "com.paytosnooze.app",
       "infoPlist": {
-        "UIBackgroundModes": ["audio", "fetch", "remote-notification"]
+        "NSAlarmKitUsageDescription": "Pay to Snooze needs alarm access to wake you up and make you pay for snoozing."
       }
     },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#000000"
-      },
-      "package": "com.paytosnooze.app",
-      "permissions": ["VIBRATE", "WAKE_LOCK", "RECEIVE_BOOT_COMPLETED"]
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "plugins": [
-      [
-        "expo-notifications",
-        {
-          "sounds": []
-        }
-      ]
-    ]
+      "expo-router",
+      "@expo/ui",
+      "expo-iap"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }
