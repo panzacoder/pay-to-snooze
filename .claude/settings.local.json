@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:brainstorming)",
+      "WebFetch(domain:docs.expo.dev)",
+      "WebSearch",
+      "Skill(superpowers:writing-plans)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:dev.to)",
+      "WebFetch(domain:www.createwithswift.com)",
+      "WebFetch(domain:www.svpdigitalstudio.com)",
+      "Skill(superpowers:subagent-driven-development)",
+      "Bash(npm install)",
+      "Bash(npm view:*)",
+      "Bash(git -C /Users/jshebert/Development/plfx/pay-to-snooze status)",
+      "Bash(git -C /Users/jshebert/Development/plfx/pay-to-snooze log --oneline -5)",
+      "Bash(git -C /Users/jshebert/Development/plfx/pay-to-snooze add:*)",
+      "Bash(bun install)",
+      "Bash(git add:*)",
+      "Bash(git rm:*)",
+      "Bash(ls:*)",
+      "Bash(git commit:*)",
+      "Bash(bun add:*)",
+      "Bash(bun run tsc:*)",
+      "Bash(bun ios:*)",
+      "Bash(bun run prebuild:*)",
+      "Bash(EXPO_DEBUG=true bun run prebuild:*)",
+      "Bash(npx expo prebuild:*)",
+      "Bash(npx expo:*)",
+      "Bash(bun pm info:*)",
+      "Bash(node -e:*)",
+      "Bash(grep:*)",
+      "Bash(npx create-expo-module@latest:*)",
+      "Bash(printf:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(npm search:*)"
+    ]
+  }
+}
